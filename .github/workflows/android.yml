@@ -67,6 +67,21 @@ jobs:
           printf '%s' "$KEYSTORE_B64" | base64 --decode > "$RUNNER_TEMP/herius.p12"
           APK=android/app/build/outputs/apk/debug/app-debug.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$RUNNER_TEMP/herius.p12" --ks-key-alias herius --ks-pass env:KS_PASS --key-pass env:KEY_PASS "$APK"
+      - name: Verify bundled APK contents
+        run: |
+          python3 - <<'PY'
+          import zipfile, io, hashlib
+          from PIL import Image
+          p='android/app/build/outputs/apk/debug/app-debug.apk'
+          with zipfile.ZipFile(p) as z:
+              assert z.testzip() is None
+              assert {'AndroidManifest.xml','classes.dex'} <= set(z.namelist())
+              for n in range(4):
+                  with Image.open(io.BytesIO(z.read(f'assets/atelier/{n}.png'))) as im:
+                      assert im.size == (1080,1440)
+                      im.verify()
+          print('APK SHA256:',hashlib.sha256(open(p,'rb').read()).hexdigest())
+          PY
       - name: Verify APK signature
         run: $ANDROID_HOME/build-tools/35.0.0/apksigner verify --verbose --print-certs android/app/build/outputs/apk/debug/app-debug.apk
       - uses: actions/upload-artifact@v4
