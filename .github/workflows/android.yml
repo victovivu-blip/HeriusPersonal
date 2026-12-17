@@ -34,6 +34,10 @@ jobs:
         run: |
           javac -d /tmp/herius-tests app/src/main/java/vn/herius/personal/VietnameseKeys.java tests/TestVietnamese.java
           java -cp /tmp/herius-tests vn.herius.personal.TestVietnamese
+      - name: Generate bundled original artwork
+        run: |
+          python3 -m pip install Pillow==11.3.0
+          python3 android/tools/render_atelier.py
       - name: Build APK
         working-directory: android
         run: gradle --no-daemon assembleDebug lintDebug
