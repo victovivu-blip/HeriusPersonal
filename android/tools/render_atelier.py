@@ -61,3 +61,14 @@ for n in range(6):
   d.ellipse((49,28,79,58),outline=gold,width=4);d.arc((31,57,97,110),180,360,fill=white,width=5)
  atlas.alpha_composite(tile,(n*128,0))
 atlas.save(ui/"atlas.png")
+
+keyboard=Image.new("RGBA",(256,96))
+for n in range(2):
+ tile=Image.new("RGBA",(128,96)); mask=Image.new("L",(128,96)); md=ImageDraw.Draw(mask);md.rounded_rectangle((2,2,125,92),radius=17,fill=255)
+ d=ImageDraw.Draw(tile)
+ for y in range(96):
+  t=y/95; v=int((42 if n==0 else 60)*(1-t)+13*t)
+  d.line((0,y,127,y),fill=(v,v+5,v+12,255))
+ tile.putalpha(mask);d=ImageDraw.Draw(tile);d.rounded_rectangle((2,2,125,92),17,outline=(140,151,169,220),width=2);d.line((20,7,108,7),fill=(190,200,215,160),width=2)
+ keyboard.alpha_composite(tile,(n*128,0))
+keyboard.save(ui/"keyboard.png")
