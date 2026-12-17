@@ -97,3 +97,39 @@ tools=Image.new("RGBA",(576,384))
 for n,g in enumerate(glyphs):
  tile=Image.new("RGBA",(96,96));d=ImageDraw.Draw(tile);d.rounded_rectangle((3,3,92,92),20,fill=(30,44,65),outline=(158,135,94),width=2);d.text((48,47),g,font=font,anchor="mm",fill=(242,218,174));tools.alpha_composite(tile,((n%6)*96,(n//6)*96))
 tools.save(ui/"tools.png")
+
+# Layer-specific artwork, supersampled for clean edges.
+layers=Image.new("RGBA",(576,192))
+for n in range(12):
+ tile=Image.new("RGBA",(192,192));d=ImageDraw.Draw(tile)
+ d.rounded_rectangle((6,6,186,186),40,fill=(25,39,60),outline=(157,135,98),width=3)
+ g=(242,211,154);w=(222,236,248);b=(108,166,205)
+ def line(points,color=g,width=7):d.line(points,fill=color,width=width,joint="curve")
+ def rect(box,r=12,color=g):d.rounded_rectangle(box,r,outline=color,width=6)
+ if n==0:
+  rect((30,55,162,137));d.text((96,96),"12:30",font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",35),anchor="mm",fill=w)
+ elif n in (1,9):
+  rect((38,45,154,151));line([(38,72),(154,72)]);line([(65,34),(65,57)]);line([(127,34),(127,57)])
+  if n==1:
+   for x in (64,96,128):
+    for y in (94,123):d.ellipse((x-5,y-5,x+5,y+5),fill=w)
+  else:d.polygon([(96,83),(111,103),(134,106),(117,122),(120,143),(96,132),(72,143),(75,122),(58,106),(81,103)],fill=g)
+ elif n==2:
+  d.ellipse((43,38,148,151),fill=g);d.ellipse((78,25,163,125),fill=(25,39,60));d.ellipse((131,45,140,54),fill=w)
+ elif n==3:
+  line([(45,55),(147,55)]);line([(96,55),(96,145)]);line([(75,145),(117,145)])
+ elif n in (4,10):
+  d.ellipse((42,42,150,150),outline=g,width=7);line([(96,62),(96,96),(126,111)],w);d.ellipse((91,91,101,101),fill=g)
+  if n==10:line([(79,30),(113,30)]);line([(96,30),(96,42)])
+ elif n==5:
+  rect((35,40,157,151));d.ellipse((112,55,135,78),fill=g);line([(42,137),(77,91),(105,122),(124,103),(151,137)],w)
+ elif n==6:
+  d.ellipse((35,35,108,108),outline=g,width=7);rect((83,83,156,156),8,w)
+ elif n==7:
+  rect((32,62,148,130));d.rounded_rectangle((150,82,161,110),4,fill=g);d.rounded_rectangle((44,74,116,118),6,fill=b)
+ elif n==8:
+  d.ellipse((40,36,107,103),fill=g);d.ellipse((66,77,130,139),fill=w);d.ellipse((105,91,153,139),fill=w);d.rounded_rectangle((43,111,153,139),14,fill=w)
+ else:
+  d.polygon([(48,146),(80,66),(128,114)],fill=g);line([(104,63),(122,41)],w);line([(133,82),(155,72)],b);d.ellipse((139,38,149,48),fill=g)
+ layers.alpha_composite(tile.resize((96,96),Image.Resampling.LANCZOS),((n%6)*96,(n//6)*96))
+layers.save(ui/"layers.png")
