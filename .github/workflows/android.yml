@@ -76,10 +76,13 @@ jobs:
           with zipfile.ZipFile(p) as z:
               assert z.testzip() is None
               assert {'AndroidManifest.xml','classes.dex'} <= set(z.namelist())
-              for n in range(4):
+              for n in range(10):
                   with Image.open(io.BytesIO(z.read(f'assets/atelier/{n}.png'))) as im:
                       assert im.size == (1080,1440)
                       im.verify()
+              with Image.open(io.BytesIO(z.read('assets/ui/atlas.png'))) as im:
+                  assert im.size == (768,128)
+                  im.verify()
           print('APK SHA256:',hashlib.sha256(open(p,'rb').read()).hexdigest())
           PY
       - name: Verify APK signature

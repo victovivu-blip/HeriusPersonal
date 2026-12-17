@@ -5,6 +5,7 @@ out=Path(__file__).resolve().parents[1]/"app/src/main/assets/atelier"
 out.mkdir(parents=True,exist_ok=True)
 W,H=1080,1440
 palettes=[((12,21,46),(117,106,145)),((5,25,48),(32,117,135)),((12,38,35),(110,144,117)),((18,12,48),(113,48,112))]
+palettes += [((40,15,35),(166,83,108)),((24,30,48),(145,119,83)),((30,38,40),(135,151,148)),((12,34,58),(79,151,169)),((45,24,45),(160,113,153)),((45,18,18),(174,101,43))]
 for n,(top,bottom) in enumerate(palettes):
  rng=random.Random(1900+n)
  im=Image.new("RGB",(W,H)); pix=im.load()
@@ -30,3 +31,33 @@ for n,(top,bottom) in enumerate(palettes):
   col=tuple(int(a*(.72-j*.08)+b*(.28+j*.08)) for a,b in zip(bottom,top))
   d.polygon(pts,fill=col)
  im.save(out/f"{n}.png",optimize=True)
+
+ui=out.parent/"ui"
+ui.mkdir(exist_ok=True)
+atlas=Image.new("RGBA",(768,128))
+for n in range(6):
+ tile=Image.new("RGBA",(128,128)); d=ImageDraw.Draw(tile)
+ d.rounded_rectangle((5,5,123,123),radius=30,fill=(22,36,57),outline=(185,153,102),width=2)
+ for y in range(15,113):
+  t=(y-15)/98
+  d.line((25,y,103,y),fill=(int(48-20*t),int(68-24*t),int(94-25*t),255))
+ gold=(242,216,163); white=(229,238,247)
+ if n==0:
+  for x in (35,67):
+   for y in (35,67): d.rounded_rectangle((x,y,x+26,y+26),6,outline=gold,width=4)
+ elif n==1:
+  d.rounded_rectangle((30,30,98,98),9,outline=gold,width=4);d.ellipse((73,39,86,52),fill=gold);d.line([(34,85),(53,58),(69,77),(82,64),(94,85)],fill=white,width=4)
+ elif n==2:
+  d.rounded_rectangle((25,39,103,89),9,outline=gold,width=4)
+  for y in (50,62,74):
+   for x in range(35,96,12):d.rounded_rectangle((x,y,x+7,y+7),2,fill=white)
+ elif n==3:
+  d.rounded_rectangle((32,35,96,98),8,outline=gold,width=4);d.line((32,53,96,53),fill=gold,width=4);d.line((48,28,48,44),fill=white,width=5);d.line((80,28,80,44),fill=white,width=5)
+  for x in (46,62,78):
+   for y in (65,81):d.ellipse((x,y,x+6,y+6),fill=white)
+ elif n==4:
+  d.ellipse((40,30,79,69),fill=gold);d.rounded_rectangle((32,64,97,91),13,fill=white);d.ellipse((48,49,83,84),fill=white)
+ else:
+  d.ellipse((49,28,79,58),outline=gold,width=4);d.arc((31,57,97,110),180,360,fill=white,width=5)
+ atlas.alpha_composite(tile,(n*128,0))
+atlas.save(ui/"atlas.png")
