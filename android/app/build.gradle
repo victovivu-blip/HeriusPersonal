@@ -1,5 +1,5 @@
 plugins { id 'com.android.application' }
 android { namespace 'vn.herius.personal'; compileSdk 35
- defaultConfig { applicationId 'vn.herius.personal'; minSdk 26; targetSdk 35; versionCode 3; versionName '0.3' }
+ defaultConfig { applicationId 'vn.herius.personal'; minSdk 26; targetSdk 35; versionCode 10; versionName '1.0-rc1' }
  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
 }
