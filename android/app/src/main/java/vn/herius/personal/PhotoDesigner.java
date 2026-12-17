@@ -1,0 +1,7 @@
+package vn.herius.personal;
+import android.content.*;import android.graphics.*;import android.net.Uri;import org.json.*;
+final class PhotoDesigner{
+ static JSONObject create(Context c,Uri uri)throws Exception{
+ BitmapFactory.Options o=new BitmapFactory.Options();o.inJustDecodeBounds=true;try(java.io.InputStream in=c.getContentResolver().openInputStream(uri)){BitmapFactory.decodeStream(in,null,o);}if(o.outWidth<=0||o.outHeight<=0)throw new java.io.IOException();o.inSampleSize=1;while(Math.max(o.outWidth,o.outHeight)/o.inSampleSize>1024)o.inSampleSize*=2;o.inJustDecodeBounds=false;Bitmap b;try(java.io.InputStream in=c.getContentResolver().openInputStream(uri)){b=BitmapFactory.decodeStream(in,null,o);}if(b==null)throw new java.io.IOException();try{Bitmap sample=Bitmap.createScaledBitmap(b,24,24,true);long r=0,g=0,bl=0;for(int y=0;y<24;y++)for(int x=0;x<24;x++){int p=sample.getPixel(x,y);r+=Color.red(p);g+=Color.green(p);bl+=Color.blue(p);}if(sample!=b)sample.recycle();int color=Color.rgb((int)(r/576),(int)(g/576),(int)(bl/576));java.io.ByteArrayOutputStream out=new java.io.ByteArrayOutputStream();if(!b.compress(Bitmap.CompressFormat.JPEG,85,out))throw new java.io.IOException();JSONObject d=Atelier.design(0);d.put("bgEnd",color);d.put("backgroundPhoto",android.util.Base64.encodeToString(out.toByteArray(),android.util.Base64.NO_WRAP));return d;}finally{b.recycle();}
+ }
+}
