@@ -72,3 +72,19 @@ for n in range(2):
  tile.putalpha(mask);d=ImageDraw.Draw(tile);d.rounded_rectangle((2,2,125,92),17,outline=(140,151,169,220),width=2);d.line((20,7,108,7),fill=(190,200,215,160),width=2)
  keyboard.alpha_composite(tile,(n*128,0))
 keyboard.save(ui/"keyboard.png")
+
+clock=Image.new("RGBA",(1024,512))
+for n in range(4):
+ tile=Image.new("RGBA",(256,256));d=ImageDraw.Draw(tile);gold=(225,193,132);light=(239,235,221)
+ for r in range(123,0,-1):
+  v=int(20+25*(1-r/123));d.ellipse((128-r,128-r,128+r,128+r),fill=(v,v+7,v+17,255))
+ d.ellipse((6,6,250,250),outline=gold,width=5);d.ellipse((15,15,241,241),outline=(115,128,147),width=2)
+ for i in range(60):
+  angle=i*math.pi/30;r=105 if i%5==0 else 112
+  d.line((128+math.sin(angle)*r,128-math.cos(angle)*r,128+math.sin(angle)*117,128-math.cos(angle)*117),fill=gold if i%5==0 else light,width=4 if i%5==0 else 1)
+ for i in range(12):
+  angle=i*math.pi/6;d.ellipse((125+math.sin(angle)*91,125-math.cos(angle)*91,131+math.sin(angle)*91,131-math.cos(angle)*91),fill=light)
+ clock.alpha_composite(tile,(n*256,0))
+for n in range(2):
+ tile=Image.new("RGBA",(256,256));d=ImageDraw.Draw(tile);length=66 if n==0 else 96;w=7 if n==0 else 4;d.polygon([(128,128-length),(128+w,128),(128,143),(128-w,128)],fill=(245,218,162) if n==0 else (232,240,250));clock.alpha_composite(tile,(n*256,256))
+tile=Image.new("RGBA",(256,256));d=ImageDraw.Draw(tile);d.ellipse((120,120,136,136),fill=(220,187,122),outline=(255,245,220),width=2);clock.alpha_composite(tile,(512,256));clock.save(ui/"clock.png")
