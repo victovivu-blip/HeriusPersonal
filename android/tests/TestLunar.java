@@ -1,0 +1,1 @@
+package vn.herius.personal; import java.time.*; public class TestLunar {public static void main(String[] args){int[][] cases={{2024,2,10,1,1},{2025,1,29,1,1},{2026,2,17,1,1},{2027,2,6,1,1},{2024,9,17,15,8}};for(int[] c:cases){int[] p=Lunar.parts(LocalDate.of(c[0],c[1],c[2]));if(p[0]!=c[3]||p[1]!=c[4])throw new AssertionError();}System.out.println("5/5 lunar tests passed");}}
