@@ -75,10 +75,12 @@ keyboard.save(ui/"keyboard.png")
 
 clock=Image.new("RGBA",(1024,512))
 for n in range(4):
- tile=Image.new("RGBA",(256,256));d=ImageDraw.Draw(tile);gold=(225,193,132);light=(239,235,221)
+ tile=Image.new("RGBA",(256,256));d=ImageDraw.Draw(tile);gold=[(225,193,132),(155,211,235),(52,65,78),(255,219,143)][n];light=[(239,235,221),(223,245,255),(36,45,58),(255,239,195)][n]
  for r in range(123,0,-1):
-  v=int(20+25*(1-r/123));d.ellipse((128-r,128-r,128+r,128+r),fill=(v,v+7,v+17,255))
- d.ellipse((6,6,250,250),outline=gold,width=5);d.ellipse((15,15,241,241),outline=(115,128,147),width=2)
+  v=int(20+25*(1-r/123));col=[(v,v+7,v+17,255),(v,v+25,v+42,255),(235,231,219,255),(v+28,v+13,v,255)][n];d.ellipse((128-r,128-r,128+r,128+r),fill=col)
+ d.ellipse((6,6,250,250),outline=gold,width=9 if n==3 else 4);d.ellipse((15,15,241,241),outline=gold if n==1 else (115,128,147),width=4 if n==1 else 2)
+ if n==2:
+  d.rounded_rectangle((8,8,248,248),32,fill=(235,231,219),outline=gold,width=5)
  for i in range(60):
   angle=i*math.pi/30;r=105 if i%5==0 else 112
   d.line((128+math.sin(angle)*r,128-math.cos(angle)*r,128+math.sin(angle)*117,128-math.cos(angle)*117),fill=gold if i%5==0 else light,width=4 if i%5==0 else 1)
