@@ -1,0 +1,7 @@
+package vn.herius.personal;
+import java.text.Normalizer;
+public final class VietnameseKeys{
+ static String norm(String s){return Normalizer.normalize(s,Normalizer.Form.NFC);}
+ static String add(String w,char c,String mode){if(w.isEmpty())return ""+c;char k=Character.toLowerCase(c);boolean v=mode.equals("VNI");String keys=v?"12345":"sfrxj";int tone=keys.indexOf(k);if(tone>=0){String n=Normalizer.normalize(w,Normalizer.Form.NFD);n=n.replaceAll("[\\u0300\\u0301\\u0303\\u0309\\u0323]","");int pos=-1;for(int i=0;i<n.length();i++)if("aeiouyAEIOUY".indexOf(n.charAt(i))>=0)pos=i;if(pos>=0){while(pos+1<n.length()&&Character.getType(n.charAt(pos+1))==Character.NON_SPACING_MARK)pos++;return norm(n.substring(0,pos+1)+new char[]{'\u0301','\u0300','\u0309','\u0303','\u0323'}[tone]+n.substring(pos+1));}}
+ char last=Character.toLowerCase(w.charAt(w.length()-1));String from=v?(k=='6'?"aeo":k=='7'?"ou":k=='8'?"a":k=='9'?"d":""):(k=='w'?"aou":k=='a'?"a":k=='e'?"e":k=='o'?"o":k=='d'?"d":"");String to=v?(k=='6'?"âêô":k=='7'?"ơư":k=='8'?"ă":k=='9'?"đ":""):(k=='w'?"ăơư":k=='a'?"â":k=='e'?"ê":k=='o'?"ô":k=='d'?"đ":"");int idx=from.indexOf(last);if(idx>=0){char x=to.charAt(idx);if(Character.isUpperCase(w.charAt(w.length()-1)))x=Character.toUpperCase(x);return w.substring(0,w.length()-1)+x;}return w+c;}
+}

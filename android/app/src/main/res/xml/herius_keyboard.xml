@@ -1,0 +1,1 @@
+<input-method xmlns:android="http://schemas.android.com/apk/res/android" android:settingsActivity="vn.herius.personal.KeyboardStudio"><subtype android:imeSubtypeLocale="vi_VN" android:imeSubtypeMode="keyboard"/></input-method>
