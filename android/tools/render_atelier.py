@@ -88,3 +88,12 @@ for n in range(4):
 for n in range(2):
  tile=Image.new("RGBA",(256,256));d=ImageDraw.Draw(tile);length=66 if n==0 else 96;w=7 if n==0 else 4;d.polygon([(128,128-length),(128+w,128),(128,143),(128-w,128)],fill=(245,218,162) if n==0 else (232,240,250));clock.alpha_composite(tile,(n*256,256))
 tile=Image.new("RGBA",(256,256));d=ImageDraw.Draw(tile);d.ellipse((120,120,136,136),fill=(220,187,122),outline=(255,245,220),width=2);clock.alpha_composite(tile,(512,256));clock.save(ui/"clock.png")
+
+# Dedicated tool glyphs, rasterized at build time.
+from PIL import ImageFont
+font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",44)
+glyphs=["↶","↷","×","▣","⟳","◐","⊕","◈","Aa","▧","↓","↑","+","◷","☀","▦","⌨","≋","▤","☷","⇄","✓","⇧","◒"]
+tools=Image.new("RGBA",(576,384))
+for n,g in enumerate(glyphs):
+ tile=Image.new("RGBA",(96,96));d=ImageDraw.Draw(tile);d.rounded_rectangle((3,3,92,92),20,fill=(30,44,65),outline=(158,135,94),width=2);d.text((48,47),g,font=font,anchor="mm",fill=(242,218,174));tools.alpha_composite(tile,((n%6)*96,(n//6)*96))
+tools.save(ui/"tools.png")

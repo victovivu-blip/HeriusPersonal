@@ -89,6 +89,9 @@ jobs:
               with Image.open(io.BytesIO(z.read('assets/ui/clock.png'))) as im:
                   assert im.size == (1024,512)
                   im.verify()
+              with Image.open(io.BytesIO(z.read('assets/ui/tools.png'))) as im:
+                  assert im.size == (576,384)
+                  im.verify()
           print('APK SHA256:',hashlib.sha256(open(p,'rb').read()).hexdigest())
           PY
       - name: Verify APK signature
