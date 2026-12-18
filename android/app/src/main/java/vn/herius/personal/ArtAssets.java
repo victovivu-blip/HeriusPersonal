@@ -2,6 +2,8 @@ package vn.herius.personal;
 import android.content.Context;import android.graphics.*;
 final class ArtAssets {
  static final android.util.LruCache<Integer,Bitmap> cache=new android.util.LruCache<Integer,Bitmap>(16*1024*1024){protected int sizeOf(Integer k,Bitmap b){return b.getAllocationByteCount();}};
+ static final Boolean[] premium=new Boolean[10];
+ static synchronized boolean hasPremium(Context c,int n){if(n<0||n>=10)return false;if(premium[n]==null){try(java.io.InputStream in=c.getAssets().open("atelier/premium/"+n+".webp")){premium[n]=true;}catch(java.io.IOException e){premium[n]=false;}}return premium[n];}
  static Bitmap load(Context ctx,int n,int sample){for(String path:new String[]{"atelier/premium/"+n+".webp","atelier/"+n+".png"}){try(java.io.InputStream in=ctx.getAssets().open(path)){BitmapFactory.Options options=new BitmapFactory.Options();options.inSampleSize=sample;Bitmap b=BitmapFactory.decodeStream(in,null,options);if(b!=null)return b;}catch(java.io.IOException ignored){}}return null;}
  static float clamp(double v,float min,float max){return Double.isFinite(v)?(float)Math.max(min,Math.min(max,v)):(min+max)/2;}
  static RectF crop(int w,int h,float bw,float bh,double fx,double fy){float x=(w-bw)*clamp(fx,0,1),y=(h-bh)*clamp(fy,0,1);return new RectF(x,y,x+bw,y+bh);}
