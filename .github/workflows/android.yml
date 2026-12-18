@@ -1,6 +1,11 @@
 name: Build Android APK
 on:
   workflow_dispatch:
+    inputs:
+      require_premium:
+        description: Require all ten premium artwork assets for acceptance
+        type: boolean
+        default: false
   push:
     branches: [main]
     paths: ['android/**', '.github/workflows/android.yml']
@@ -68,9 +73,11 @@ jobs:
           APK=android/app/build/outputs/apk/debug/app-debug.apk
           "$ANDROID_HOME/build-tools/35.0.0/apksigner" sign --ks "$RUNNER_TEMP/herius.p12" --ks-key-alias herius --ks-pass env:KS_PASS --key-pass env:KEY_PASS "$APK"
       - name: Verify bundled APK contents
+        env:
+          REQUIRE_PREMIUM: ${{ inputs.require_premium }}
         run: |
           python3 - <<'PY'
-          import zipfile, io, hashlib
+          import zipfile, io, hashlib, os
           from PIL import Image
           p='android/app/build/outputs/apk/debug/app-debug.apk'
           with zipfile.ZipFile(p) as z:
@@ -95,6 +102,22 @@ jobs:
               with Image.open(io.BytesIO(z.read('assets/ui/layers.png'))) as im:
                   assert im.size == (576,192)
                   im.verify()
+              with Image.open(io.BytesIO(z.read('assets/ui/motifs.png'))) as im:
+                  assert im.size == (1024,256)
+                  im.verify()
+              premium = []
+              for n in range(10):
+                  name = f'assets/atelier/premium/{n}.webp'
+                  if name in z.namelist():
+                      with Image.open(io.BytesIO(z.read(name))) as im:
+                          assert im.format == 'WEBP' and min(im.size) >= 720
+                          im.load()
+                      premium.append(n)
+              print(f'Premium artwork: {len(premium)}/10')
+              if len(premium) != 10:
+                  print('::warning::Premium artwork incomplete; not final visual acceptance')
+              if os.getenv('REQUIRE_PREMIUM') == 'true':
+                  assert len(premium) == 10, 'Missing premium artwork'
           print('APK SHA256:',hashlib.sha256(open(p,'rb').read()).hexdigest())
           PY
       - name: Verify APK signature
