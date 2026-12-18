@@ -135,3 +135,25 @@ for n in range(12):
   d.polygon([(48,146),(80,66),(128,114)],fill=g);line([(104,63),(122,41)],w);line([(133,82),(155,72)],b);d.ellipse((139,38,149,48),fill=g)
  layers.alpha_composite(tile.resize((96,96),Image.Resampling.LANCZOS),((n%6)*96,(n//6)*96))
 layers.save(ui/"layers.png")
+
+motifs=Image.new("RGBA",(1024,256))
+for n in range(4):
+ tile=Image.new("RGBA",(512,512));d=ImageDraw.Draw(tile);gold=(246,215,161,180);white=(225,240,255,155)
+ if n==0:
+  d.ellipse((345,48,435,138),fill=gold)
+  d.line([(0,470),(105,305),(172,390),(270,240),(400,430),(512,330)],fill=gold,width=5,joint="curve")
+ elif n==1:
+  for x,y in [(70,90),(440,100),(80,420),(430,410)]:
+   for j in range(5):
+    a=j*math.tau/5;cx=x+math.cos(a)*20;cy=y+math.sin(a)*20;d.ellipse((cx-14,cy-14,cx+14,cy+14),outline=gold,width=3)
+   d.ellipse((x-5,y-5,x+5,y+5),fill=white)
+ elif n==2:
+  rng=random.Random(42)
+  for j in range(45):
+   x=rng.randrange(15,497);y=rng.randrange(15,497);r=rng.randrange(2,8);d.line((x-r,y,x+r,y),fill=white,width=2);d.line((x,y-r,x,y+r),fill=white,width=2)
+ else:
+  for j in range(5):
+   pts=[(x,390+j*20+math.sin(x/65+j*.45)*32) for x in range(513)]
+   d.line(pts,fill=gold,width=3)
+ motifs.alpha_composite(tile.resize((256,256),Image.Resampling.LANCZOS),(n*256,0))
+motifs.save(ui/"motifs.png")
