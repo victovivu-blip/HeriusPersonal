@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+<string name="weather_ui_1">Thời tiết · %1$s</string>
+<string name="weather_ui_2">Khi bạn chọn cập nhật, tọa độ được gửi đến Open-Meteo để lấy thời tiết. Không theo dõi vị trí nền.</string>
+<string name="weather_ui_3">Cập nhật theo vị trí</string>
+<string name="weather_ui_4">Chưa cấp quyền vị trí</string>
+<string name="weather_ui_5">Đang lấy vị trí…</string>
+<string name="weather_ui_6">Không lấy được vị trí. Thử lại ngoài trời.</string>
+<string name="weather_ui_7">Quyền vị trí bị từ chối</string>
+<string name="weather_ui_8">Không lấy được vị trí</string>
+<string name="weather_ui_9">Đang tải thời tiết…</string>
+<string name="weather_ui_10">Không tải được thời tiết. %1$s</string>
+</resources>
