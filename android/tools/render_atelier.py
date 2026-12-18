@@ -91,13 +91,58 @@ for n in range(2):
  tile=Image.new("RGBA",(256,256));d=ImageDraw.Draw(tile);length=66 if n==0 else 96;w=7 if n==0 else 4;d.polygon([(128,128-length),(128+w,128),(128,143),(128-w,128)],fill=(245,218,162) if n==0 else (232,240,250));clock.alpha_composite(tile,(n*256,256))
 tile=Image.new("RGBA",(256,256));d=ImageDraw.Draw(tile);d.ellipse((120,120,136,136),fill=(220,187,122),outline=(255,245,220),width=2);clock.alpha_composite(tile,(512,256));clock.save(ui/"clock.png")
 
-# Dedicated tool glyphs, rasterized at build time.
+# Dedicated tool artwork at 2x resolution, independent of symbol fonts.
 from PIL import ImageFont
-font=ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf",44)
-glyphs=["↶","↷","×","▣","⟳","◐","⊕","◈","Aa","▧","↓","↑","+","◷","☀","▦","⌨","≋","▤","☷","⇄","✓","⇧","◒"]
 tools=Image.new("RGBA",(576,384))
-for n,g in enumerate(glyphs):
- tile=Image.new("RGBA",(96,96));d=ImageDraw.Draw(tile);d.rounded_rectangle((3,3,92,92),20,fill=(30,44,65),outline=(158,135,94),width=2);d.text((48,47),g,font=font,anchor="mm",fill=(242,218,174));tools.alpha_composite(tile,((n%6)*96,(n//6)*96))
+for n in range(24):
+ tile=Image.new("RGBA",(192,192));d=ImageDraw.Draw(tile)
+ d.rounded_rectangle((6,6,186,186),40,fill=(30,44,65),outline=(158,135,94),width=3)
+ g=(242,218,174);w=(222,236,248)
+ def ln(points,col=g,width=8):d.line(points,fill=col,width=width,joint="curve")
+ def box(bounds,r=10,col=g):d.rounded_rectangle(bounds,r,outline=col,width=7)
+ def arrow(x,y,dx,dy):
+  ln([(x-dx*50,y-dy*50),(x,y)])
+  ln([(x-dx*22-dy*18,y-dy*22+dx*18),(x,y),(x-dx*22+dy*18,y-dy*22-dx*18)])
+ if n in (0,1):
+  d.arc((42,58,150,146),180,350,fill=g,width=8)
+  if n==0:ln([(68,38),(42,65),(72,81)])
+  else:ln([(124,38),(150,65),(120,81)])
+ elif n==2:ln([(55,55),(137,137)]);ln([(137,55),(55,137)])
+ elif n==3:box((42,42,124,124));box((69,69,151,151),10,w)
+ elif n==4:d.arc((43,43,149,149),30,330,fill=g,width=8);ln([(146,42),(147,72),(117,66)])
+ elif n==5:d.ellipse((42,42,150,150),outline=g,width=7);d.pieslice((42,42,150,150),90,270,fill=g)
+ elif n==6:d.ellipse((50,50,142,142),outline=g,width=7);ln([(96,30),(96,162)]);ln([(30,96),(162,96)])
+ elif n==7:
+  for x,y,c in [(68,68,g),(124,68,w),(68,124,(117,174,204)),(124,124,(185,120,155))]:d.ellipse((x-23,y-23,x+23,y+23),fill=c)
+ elif n==8:ln([(42,140),(78,50),(114,140)]);ln([(56,106),(100,106)]);d.ellipse((112,94,148,140),outline=w,width=6);ln([(148,94),(148,140)],w)
+ elif n==9:box((38,42,154,150));d.ellipse((112,56,134,78),fill=g);ln([(44,137),(79,89),(107,121),(128,103),(148,137)],w)
+ elif n in (10,11):ln([(43,112),(43,150),(149,150),(149,112)]);arrow(96,110 if n==10 else 42,0,1 if n==10 else -1)
+ elif n==12:box((42,42,150,150));ln([(96,65),(96,127)]);ln([(65,96),(127,96)])
+ elif n==13:d.ellipse((42,42,150,150),outline=g,width=7);ln([(96,62),(96,96),(125,113)],w)
+ elif n==14:
+  d.ellipse((65,65,127,127),fill=g)
+  for k in range(8):
+   a=k*math.tau/8;ln([(96+math.cos(a)*40,96+math.sin(a)*40),(96+math.cos(a)*57,96+math.sin(a)*57)])
+ elif n==15:
+  box((42,47,150,151));ln([(42,75),(150,75)]);ln([(68,35),(68,60)]);ln([(124,35),(124,60)])
+  for x in (68,96,124):
+   for y in (99,126):d.ellipse((x-5,y-5,x+5,y+5),fill=w)
+ elif n==16:
+  box((32,55,160,137))
+  for x in range(45,150,22):
+   for y in (70,92):d.rounded_rectangle((x,y,x+13,y+12),3,fill=w)
+  ln([(64,119),(128,119)])
+ elif n==17:
+  box((70,46,122,146));ln([(53,61),(42,81),(53,101),(42,121)]);ln([(139,61),(150,81),(139,101),(150,121)])
+ elif n==18:
+  box((40,43,152,149));ln([(96,43),(96,149)]);ln([(40,96),(152,96)])
+ elif n==19:
+  for y,x in [(58,72),(96,125),(134,86)]:ln([(42,y),(150,y)]);d.ellipse((x-10,y-10,x+10,y+10),fill=w)
+ elif n==20:arrow(148,68,1,0);arrow(44,124,-1,0)
+ elif n==21:d.ellipse((42,42,150,150),outline=g,width=7);ln([(65,96),(87,118),(130,73)],w)
+ elif n==22:box((45,96,147,145));arrow(96,39,0,-1)
+ else:d.ellipse((64,64,151,151),fill=(110,135,165));d.ellipse((42,42,129,129),fill=g)
+ tools.alpha_composite(tile.resize((96,96),Image.Resampling.LANCZOS),((n%6)*96,(n//6)*96))
 tools.save(ui/"tools.png")
 
 # Layer-specific artwork, supersampled for clean edges.
